@@ -1,0 +1,249 @@
+:root {
+    --primary-color: #22254b;
+    --secondary-color: #373b69;
+    --bg-color: #0f0f0f; /* Fundo Netflix Dark */
+    --text-color: #ffffff;
+    --accent-color: #e60914; /* Vermelho destaque */
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-color);
+    font-family: 'Poppins', sans-serif;
+    color: var(--text-color);
+    padding-top: 80px; /* Espaço para o header fixo */
+}
+
+/* Header Glassmorphism */
+header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 5%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(10px); /* O efeito de vidro */
+
+    /* A BORDA MÁGICA: */
+    /* Uma linha branca bem suave (0.2 de opacidade) */
+    border-bottom: 2px solid rgba(255, 255, 255, 0.2);
+
+    /* SOMBRA */
+    /* Ajuda a dar profundidade 3D, separando o vidro do conteúdo atrás */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+
+    z-index: 100;
+    overflow: hidden;
+}
+
+/* --- EFEITO DE BRILHO NO HEADER (VAI E VOLTA) --- */
+header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%; /* Começa escondido na esquerda */
+    width: 100%;
+    height: 100%;
+
+    /* O degradê do brilho */
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.2), /* A intensidade do brilho */
+        transparent
+    );
+
+    /* Inclinação para ficar estiloso */
+    transform: skewX(-25deg);
+
+    /* A MÁGICA: Controla a velocidade da ida e da volta */
+    transition: 0.5s;
+
+    /* Garante que o brilho não bloqueie o clique na barra de busca */
+    pointer-events: none;
+    z-index: 1;
+}
+
+/* Quando passar o mouse: Manda o brilho para a direita */
+header:hover::before {
+    left: 100%; /* Vai para fora da tela na direita */
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--accent-color);
+}
+
+.search {
+    background-color: rgba(255, 255, 255, 0.1);
+    border: 2px solid transparent;
+    border-radius: 50px;
+    font-family: inherit;
+    font-size: 1rem;
+    padding: 0.5rem 1.5rem;
+    color: #fff;
+    outline: none;
+    transition: 0.3s;
+}
+
+.search::placeholder { color: #aaa; }
+
+.search:focus {
+    background-color: #000;
+    border-color: var(--accent-color);
+}
+
+/* Grid de Filmes */
+main {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); /* Responsive automático */
+    gap: 2rem;
+    padding: 2rem 5%;
+}
+
+.movie {
+    background-color: var(--secondary-color);
+    border-radius: 8px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    overflow: hidden;
+    position: relative;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.movie:hover {
+    transform: translateY(-10px); /* Efeito de flutuar ao passar o mouse */
+}
+
+.movie img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.movie-info {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1rem;
+}
+
+.movie-info h3 {
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin: 0;
+}
+
+.movie-info span {
+    background-color: var(--bg-color);
+    padding: 0.25rem 0.5rem;
+    border-radius: 3px;
+    font-weight: bold;
+}
+
+/* Cores das Notas */
+.green { color: lightgreen; }
+.orange { color: orange; }
+.red { color: red; }
+
+/* Sinopse que sobe (Hover Effect) */
+.overview {
+    background-color: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.3);
+
+    color: #fff;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    right: 0;
+
+    /* Altura máxima para não cobrir o pôster todo se for pouco texto */
+    max-height: 100%;
+    height: 100%; /* Força ocupar a altura para ter espaço pro brilho */
+
+    transform: translateY(101%);
+    transition: transform 0.4s ease-in-out;
+
+    overflow: hidden; /* IMPORTANTE: Para o brilho não vazar para fora da caixa */
+
+    z-index: 2;
+
+    /* Flexbox para organizar título e texto */
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+}
+
+/* Título "Sinopse" fixo no topo */
+.overview h3 {
+    margin-bottom: 0.5rem;
+    flex-shrink: 0; /* Impede que o título encolha */
+}
+
+/* O Texto da Sinopse (AGORA ROLA!) */
+.overview-text {
+    overflow-y: auto; /* Habilita rolagem só no texto */
+    flex-grow: 1; /* Ocupa o espaço restante */
+    
+    /* Esconde a barra de rolagem (Firefox) */
+    scrollbar-width: none; 
+}
+
+/* Esconde barra de rolagem no Chrome/Safari tbm */
+.overview::-webkit-scrollbar {
+    display: none;
+}
+
+/* --- EFEITO DE BRILHO (SHIMMER) --- */
+
+/* O elemento do brilho em si */
+.overview::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -150%; /* Começa fora da tela na esquerda */
+    width: 100%;
+    height: 100%;
+    /* O degradê que faz o efeito de reflexo de luz */
+    background: linear-gradient(
+        to right,
+        transparent 0%,
+        rgba(255, 255, 255, 0.15) 50%, /* A linha de luz no meio */
+        transparent 100%
+    );
+    transform: skewX(-25deg); /* Inclina o reflexo para ficar realista */
+    pointer-events: none; /* O mouse passa através dele */
+    z-index: 3;
+}
+
+/* O Gatilho: Quando passar o mouse no filme, roda a animação */
+.movie:hover .overview::before {
+    /* Nome da animação | duração | tipo | repetição */
+    animation: shimmer 2s infinite linear;
+    animation-delay: 0.2s; /* Espera a sinopse subir um pouco antes de brilhar */
+}
+
+@keyframes shimmer {
+    0% {
+        left: -150%;
+    }
+    100% {
+        left: 150%; /* Vai para fora da tela na direita */
+    }
+}
+
+.movie:hover .overview {
+    transform: translateY(0);
+}
+
